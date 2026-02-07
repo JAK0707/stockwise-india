@@ -1,13 +1,14 @@
 import { Search, TrendingUp, Menu } from 'lucide-react';
 import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
 const navLinks = [
-  { name: 'Dashboard', href: '#', active: true },
-  { name: 'Markets', href: '#' },
-  { name: 'AI Insights', href: '#' },
-  { name: 'About', href: '#' },
+  { name: 'Dashboard', href: '/', active: true },
+  { name: 'Markets', href: '/markets' },
+  { name: 'AI Insights', href: '/ai-insights' },
+  { name: 'About', href: '/about' },
 ];
 
 interface NavbarProps {
@@ -17,6 +18,7 @@ interface NavbarProps {
 export const Navbar = ({ onSearch }: NavbarProps) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,7 +29,7 @@ export const Navbar = ({ onSearch }: NavbarProps) => {
     <nav className="sticky top-0 z-50 w-full border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
       <div className="flex h-16 items-center justify-between px-4 lg:px-6">
         {/* Logo */}
-        <div className="flex items-center gap-2">
+        <Link to="/" className="flex items-center gap-2">
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10">
             <TrendingUp className="h-5 w-5 text-primary" />
           </div>
@@ -36,7 +38,7 @@ export const Navbar = ({ onSearch }: NavbarProps) => {
             <span className="text-foreground">AI</span>
             <span className="ml-1 text-muted-foreground">India</span>
           </span>
-        </div>
+        </Link>
 
         {/* Search Bar - Center */}
         <form 
@@ -58,17 +60,17 @@ export const Navbar = ({ onSearch }: NavbarProps) => {
         {/* Navigation Links - Right */}
         <div className="hidden md:flex items-center gap-1">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.name}
-              href={link.href}
+              to={link.href}
               className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-                link.active
+                location.pathname === link.href
                   ? 'text-primary bg-primary/10'
                   : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
               }`}
             >
               {link.name}
-            </a>
+            </Link>
           ))}
         </div>
 
@@ -101,17 +103,17 @@ export const Navbar = ({ onSearch }: NavbarProps) => {
             </form>
             <div className="flex flex-col gap-1">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.name}
-                  href={link.href}
+                  to={link.href}
                   className={`px-4 py-3 rounded-md text-sm font-medium transition-colors ${
-                    link.active
+                    location.pathname === link.href
                       ? 'text-primary bg-primary/10'
                       : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
                   }`}
                 >
                   {link.name}
-                </a>
+                </Link>
               ))}
             </div>
           </div>
